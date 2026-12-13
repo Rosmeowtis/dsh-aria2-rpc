@@ -23,6 +23,8 @@ DSH 插件：连接**已有的 aria2 JSON-RPC 服务**（HTTP，`/jsonrpc`），
 
 以 `web` 预设举例。装完必须重启该 profile（`dsh web`）：bundle 层在启动时组装。
 
+兼容范围写在 `engines.dsh`：`>=0.2.1-rc.5 <0.4.0-0`，已在 0.3.0-rc.1 上验证四个工具、设置页与「测试连接」。范围外的版本会被 DSH 在安装与启动时拒绝并提示用 `dsh plugin allow-version` 单独放行。
+
 npm 渠道（版本受控）：
 
 ```sh
