@@ -21,6 +21,8 @@ DSH 插件：连接**已有的 aria2 JSON-RPC 服务**（HTTP，`/jsonrpc`），
 
 插件自身不按访问模式限制创建与控制：只读、工作区内修改、完全权限或计划模式下都能提交 `aria2_download` / `aria2_control` ；原则上和 `web_fetch` 按相同的授权管理。结果未知的修改请求会返回可查询的 GID，不会自动重复提交。
 
+适用于本机已通过其他渠道安装并配置了 Aria2 RPC 服务，且不希望 dsh 又独立部署新的 Aria2 实例的情况。例如后台持续运行 [Motrix](https://github.com/agalwood/Motrix)、 [Rayburst](https://github.com/AnInsomniacy/rayburst) 等提供 Aria2 RPC 接口的下载管理器时。
+
 ## 安装
 
 以 `web` 预设举例。装完必须重启该 profile（`dsh web`）：bundle 层在启动时组装。
