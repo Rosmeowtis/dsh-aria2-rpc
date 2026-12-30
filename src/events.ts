@@ -1,6 +1,8 @@
 import { createAria2Client } from './rpc.js';
 
-declare module '@deepseek-ai/dsh-llm' {
+// 0.4 re-exports this type from '@deepseek-ai/dsh-llm' with `export type *`, which cannot be
+// augmented through the package root; the interface is declared in the exported message subpath.
+declare module '@deepseek-ai/dsh-llm/message' {
   interface MessageSourceMap {
     'aria2-rpc': { kind: 'aria2-rpc' };
   }
