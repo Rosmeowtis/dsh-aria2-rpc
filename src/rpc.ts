@@ -50,7 +50,7 @@ export interface Aria2StatusResult {
   directory: string;
   files: Aria2FileEntry[];
   filesTruncated: boolean;
-  /** Fraction 0..1, rounded down to four decimal places; null for unknown total size. */
+  /** Fraction 0..1, rounded half-up to two decimal places; null for unknown total size. */
   progress: number | null;
   errorCode: string;
   error: string | null;
@@ -225,7 +225,9 @@ function statusResult(value: unknown, gid: string): Aria2StatusResult {
   const errorCode = r.errorCode === undefined ? '0' : remoteString(r.errorCode, true);
   const total = BigInt(totalBytes);
   const completed = BigInt(completedBytes);
-  const progress = total === 0n ? null : Number((completed > total ? total : completed) * 10000n / total) / 10000;
+  // Round half-up to two decimal places in exact integer arithmetic; float scaling can misround ties.
+  const progress = total === 0n ? null
+    : Number(((completed > total ? total : completed) * 200n + total) / (total * 2n)) / 100;
   return {
     gid, status: r.status as Aria2StatusResult['status'], totalBytes, completedBytes,
     downloadSpeed: remoteString(r.downloadSpeed, true), uploadSpeed: remoteString(r.uploadSpeed, true),

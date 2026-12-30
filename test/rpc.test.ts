@@ -162,6 +162,29 @@ test('unknown progress, status shapes and fixed unknown-error summary', async (t
   }
 });
 
+test('progress rounds half-up to two decimal places in status and list summaries', async (t) => {
+  let result: unknown = validStatus();
+  const { client } = await mock(t, (req, res) => reply(res, req, result));
+  const cases: [string, string, number | null][] = [
+    ['8', '1', 0.13],
+    ['1000', '335', 0.34],
+    ['1000', '334', 0.33],
+    ['3', '1', 0.33],
+    ['3', '2', 0.67],
+    ['1000', '999', 1],
+    ['10', '25', 1],
+    ['0', '5', null],
+  ];
+  for (const [totalLength, completedLength, expected] of cases) {
+    result = { ...validStatus(), totalLength, completedLength };
+    assert.equal((await client.status({ gid: GID })).progress, expected, `${completedLength}/${totalLength}`);
+  }
+  const listed = await mock(t, (req, res) => reply(res, req, [{
+    ...validStatus(), totalLength: '8', completedLength: '1', status: 'complete',
+  }]));
+  assert.equal((await listed.client.list({ state: 'stopped' })).stopped?.[0].progress, 0.13);
+});
+
 test('list reads active/waiting/stopped with compact summaries, paging and secret', async (t) => {
   const seen: { method: string; params: unknown[] }[] = [];
   const { client } = await mock(t, (req, res) => {
