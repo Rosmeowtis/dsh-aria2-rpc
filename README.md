@@ -11,6 +11,8 @@ DSH 插件：连接**已有的 aria2 JSON-RPC 服务**（HTTP，`/jsonrpc`），
 
 > 工具定义的上下文占用： ~400 token。
 
+> `aria2_status` 与 `aria2_list` 中的进度 `progress` 为 0–1 的小数，四舍五入保留两位小数。
+
 配置：设置 → 插件 → Aria2 RPC，可设置 `rpcHost`、`rpcPort`、`rpcSecret` 与 `rpcTimeoutMs`。密钥只保存在本插件自己的配置里（字段为写后不回显）；无密钥时不发送 token。HTTP 不加密，远程连接请仅在可信网络或加密隧道中使用。
 
 设置页的「测试连接」使用当前输入的主机、端口与超时调用 `aria2.getVersion`，无需先保存。密钥框中有内容时使用该临时值，否则使用已保存的插件配置密钥；测试不保存配置、不创建任务，成功显示 aria2 版本，失败显示连通性、超时或鉴权提示。
@@ -23,7 +25,7 @@ DSH 插件：连接**已有的 aria2 JSON-RPC 服务**（HTTP，`/jsonrpc`），
 
 以 `web` 预设举例。装完必须重启该 profile（`dsh web`）：bundle 层在启动时组装。
 
-兼容范围写在 `engines.dsh`：`>=0.2.1-rc.5 <0.4.0-0`，已在 0.3.0-rc.1 上验证四个工具、设置页与「测试连接」。范围外的版本会被 DSH 在安装与启动时拒绝并提示用 `dsh plugin allow-version` 单独放行。
+兼容范围写在 `engines.dsh`：`>=0.3.0-0 <1.0.0-0`，包含 1.0 以前的所有版本与预发布版（如 `0.4.1-alpha.1`）。开发依赖与 `npm test` 在 0.4.0-rc.2 上通过；实际 DSH 宿主运行验证目前只在 0.3.0-rc.1 上做过四个工具、设置页与「测试连接」。范围外的版本会被 DSH 在安装与启动时拒绝并提示用 `dsh plugin allow-version` 单独放行。
 
 npm 渠道（版本受控）：
 
